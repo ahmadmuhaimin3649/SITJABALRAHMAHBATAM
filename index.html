@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIT Jabal Rahmah Batam</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; color: #223; background: #f2f6f3; }
+    a { text-decoration: none; }
+
+    /* ===== Menu atas ===== */
+    header { position: sticky; top: 0; z-index: 10; background: white; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .bar { max-width: 1100px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 20px; }
+    .logo { font-weight: bold; font-size: 18px; color: #1f6b3a; margin-right: auto; }
+    nav { display: flex; gap: 22px; }
+    nav a { color: #334; font-size: 15px; }
+    nav a:hover { color: #1f6b3a; }
+    .btn-daftar { background: #1f6b3a; color: white; padding: 10px 18px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+    .btn-daftar:hover { background: #17542d; }
+    .hamburger { display: none; background: none; border: 1px solid #ccc; border-radius: 6px; font-size: 20px; padding: 4px 10px; cursor: pointer; }
+
+    /* ===== Bagian pembuka ===== */
+    .hero { background: linear-gradient(135deg, #1f6b3a, #2f8f55); color: white; text-align: center; padding: 70px 20px 60px; }
+    .hero h1 { font-size: 36px; margin: 0 0 14px; line-height: 1.25; }
+    .hero p { max-width: 640px; margin: 0 auto 28px; font-size: 17px; line-height: 1.6; opacity: .95; }
+    .hero .btn-putih { display: inline-block; background: white; color: #1f6b3a; padding: 14px 28px; border-radius: 8px; font-weight: bold; font-size: 16px; }
+    .hero .btn-garis { display: inline-block; margin-left: 10px; border: 2px solid white; color: white; padding: 12px 26px; border-radius: 8px; font-weight: bold; font-size: 16px; }
+
+    /* ===== Angka ringkasan ===== */
+    .angka { max-width: 1000px; margin: -34px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; }
+    .angka div { background: white; border-radius: 10px; padding: 20px 10px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .angka b { display: block; font-size: 28px; color: #1f6b3a; }
+    .angka span { font-size: 14px; color: #556; }
+
+    footer { text-align: center; color: #667; font-size: 13px; padding: 60px 20px 30px; }
+
+    /* ===== Tampilan HP ===== */
+    @media (max-width: 760px) {
+      .hamburger { display: block; }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; gap: 0; box-shadow: 0 6px 10px rgba(0,0,0,.08); }
+      nav.buka { display: flex; }
+      nav a { padding: 14px 20px; border-top: 1px solid #eee; }
+      .btn-daftar { padding: 8px 12px; font-size: 13px; }
+      .hero h1 { font-size: 27px; }
+      .hero .btn-garis { margin: 12px 0 0; }
+      .angka { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="bar">
+      <a class="logo" href="index.html">SIT Jabal Rahmah Batam</a>
+      <nav id="menu">
+        <a href="index.html">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#jenjang">Jenjang</a>
+        <a href="#program">Program</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <a class="btn-daftar" href="spmb.html">Daftar SPMB</a>
+      <button class="hamburger" id="tombolMenu" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Sekolah Islam Terpadu Jabal Rahmah Batam</h1>
+    <p>Mendidik generasi yang cerdas, berakhlak mulia, dan cinta Al-Qur'an, dari TKIT, SDIT, SMPIT, hingga SMAS IT.</p>
+    <a class="btn-putih" href="spmb.html">Daftar SPMB 2027/2028</a>
+    <a class="btn-garis" href="#jenjang">Lihat Jenjang</a>
+  </section>
+
+  <section class="angka">
+    <div><b>4</b><span>Jenjang Pendidikan</span></div>
+    <div><b>000+</b><span>Siswa Aktif</span></div>
+    <div><b>00+</b><span>Guru dan Staf</span></div>
+    <div><b>00+</b><span>Ekstrakurikuler</span></div>
+  </section>
+
+  <footer>Bagian lain (jenjang, program, kontak) akan menyusul di bawah ini.</footer>
+
+  <script>
+    // Membuka dan menutup menu di HP
+    document.getElementById("tombolMenu").addEventListener("click", function () {
+      document.getElementById("menu").classList.toggle("buka");
+    });
+  </script>
+</body>
+</html>
