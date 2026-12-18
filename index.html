@@ -6,8 +6,10 @@
   <title>SIT Jabal Rahmah Batam</title>
   <style>
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; margin: 0; color: #223; background: #f2f6f3; }
     a { text-decoration: none; }
+    section[id] { scroll-margin-top: 70px; }
 
     /* ===== Menu atas ===== */
     header { position: sticky; top: 0; z-index: 10; background: white; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
@@ -33,9 +35,32 @@
     .angka b { display: block; font-size: 28px; color: #1f6b3a; }
     .angka span { font-size: 14px; color: #556; }
 
+    /* ===== Judul tiap bagian ===== */
+    .bagian { max-width: 1100px; margin: 0 auto; padding: 70px 20px 10px; }
+    .bagian h2 { text-align: center; font-size: 28px; color: #1f6b3a; margin: 0 0 8px; }
+    .bagian .ket { text-align: center; color: #556; max-width: 620px; margin: 0 auto 32px; line-height: 1.6; }
+
+    /* ===== Kartu jenjang ===== */
+    .kartu-jenjang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .jenjang { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.08); display: flex; flex-direction: column; }
+    .jenjang .atas { height: 110px; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; font-weight: bold; letter-spacing: 1px; }
+    .tk { background: #e08a1e; }
+    .sd { background: #2f8f55; }
+    .smp { background: #2b7bb9; }
+    .sma { background: #7a4fb0; }
+    .jenjang .isi { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .jenjang h3 { margin: 0 0 4px; font-size: 18px; }
+    .jenjang .usia { font-size: 13px; color: #778; margin-bottom: 10px; }
+    .jenjang p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: #445; flex: 1; }
+    .jenjang .tombol { display: block; text-align: center; border: 2px solid #1f6b3a; color: #1f6b3a; padding: 9px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+    .jenjang .tombol:hover { background: #1f6b3a; color: white; }
+
     footer { text-align: center; color: #667; font-size: 13px; padding: 60px 20px 30px; }
 
     /* ===== Tampilan HP ===== */
+    @media (max-width: 900px) {
+      .kartu-jenjang { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 760px) {
       .hamburger { display: block; }
       nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; gap: 0; box-shadow: 0 6px 10px rgba(0,0,0,.08); }
@@ -45,6 +70,9 @@
       .hero h1 { font-size: 27px; }
       .hero .btn-garis { margin: 12px 0 0; }
       .angka { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .kartu-jenjang { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -79,12 +107,67 @@
     <div><b>00+</b><span>Ekstrakurikuler</span></div>
   </section>
 
-  <footer>Bagian lain (jenjang, program, kontak) akan menyusul di bawah ini.</footer>
+  <!-- ===== Jenjang pendidikan ===== -->
+  <section class="bagian" id="jenjang">
+    <h2>Jenjang Pendidikan</h2>
+    <p class="ket">Pendidikan berkesinambungan dari usia dini hingga remaja, dalam satu lingkungan yang Islami.</p>
+
+    <div class="kartu-jenjang">
+
+      <div class="jenjang">
+        <div class="atas tk">TKIT</div>
+        <div class="isi">
+          <h3>Taman Kanak-kanak Islam Terpadu</h3>
+          <div class="usia">Usia dini</div>
+          <p>Tahap awal belajar sambil bermain, mengenalkan nilai Islam dan kebiasaan baik sejak dini.</p>
+          <a class="tombol" href="spmb.html">Daftar TKIT</a>
+        </div>
+      </div>
+
+      <div class="jenjang">
+        <div class="atas sd">SDIT</div>
+        <div class="isi">
+          <h3>Sekolah Dasar Islam Terpadu</h3>
+          <div class="usia">Kelas 1 sampai 6</div>
+          <p>Membangun fondasi akademik, ibadah, dan akhlak yang kuat di masa sekolah dasar.</p>
+          <a class="tombol" href="spmb.html">Daftar SDIT</a>
+        </div>
+      </div>
+
+      <div class="jenjang">
+        <div class="atas smp">SMPIT</div>
+        <div class="isi">
+          <h3>Sekolah Menengah Pertama Islam Terpadu</h3>
+          <div class="usia">Kelas 7 sampai 9</div>
+          <p>Mengembangkan kemampuan berpikir, kemandirian, dan karakter di masa remaja awal.</p>
+          <a class="tombol" href="spmb.html">Daftar SMPIT</a>
+        </div>
+      </div>
+
+      <div class="jenjang">
+        <div class="atas sma">SMAS IT</div>
+        <div class="isi">
+          <h3>Sekolah Menengah Atas Islam Terpadu</h3>
+          <div class="usia">Kelas 10 sampai 12</div>
+          <p>Menyiapkan peserta didik menuju perguruan tinggi dan kehidupan, dengan bekal ilmu dan akhlak.</p>
+          <a class="tombol" href="spmb.html">Daftar SMAS IT</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>Bagian lain (keunggulan, berita, kontak) akan menyusul di bawah ini.</footer>
 
   <script>
     // Membuka dan menutup menu di HP
+    var menu = document.getElementById("menu");
     document.getElementById("tombolMenu").addEventListener("click", function () {
-      document.getElementById("menu").classList.toggle("buka");
+      menu.classList.toggle("buka");
+    });
+    // Menu menutup sendiri setelah salah satu pilihan diklik
+    menu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { menu.classList.remove("buka"); });
     });
   </script>
 </body>
