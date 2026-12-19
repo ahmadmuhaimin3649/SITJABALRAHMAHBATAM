@@ -13,8 +13,9 @@
 
     /* ===== Menu atas ===== */
     header { position: sticky; top: 0; z-index: 10; background: white; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-    .bar { max-width: 1100px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 20px; }
-    .logo { font-weight: bold; font-size: 18px; color: #1f6b3a; margin-right: auto; }
+    .bar { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 20px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #1f6b3a; margin-right: auto; }
+    .logo img { height: 42px; width: auto; display: block; }
     nav { display: flex; gap: 22px; }
     nav a { color: #334; font-size: 15px; }
     nav a:hover { color: #1f6b3a; }
@@ -43,12 +44,14 @@
     /* ===== Kartu jenjang ===== */
     .kartu-jenjang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .jenjang { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.08); display: flex; flex-direction: column; }
-    .jenjang .atas { height: 110px; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; font-weight: bold; letter-spacing: 1px; }
-    .tk { background: #e08a1e; }
-    .sd { background: #2f8f55; }
-    .smp { background: #2b7bb9; }
-    .sma { background: #7a4fb0; }
+    .jenjang .atas { height: 140px; display: flex; align-items: center; justify-content: center; background: #f7faf8; border-bottom: 5px solid #ccc; padding: 14px; }
+    .jenjang .atas img { max-height: 100%; max-width: 70%; object-fit: contain; }
+    .tk .atas, .atas.tk { border-bottom-color: #e08a1e; }
+    .atas.sd { border-bottom-color: #2f8f55; }
+    .atas.smp { border-bottom-color: #2b7bb9; }
+    .atas.sma { border-bottom-color: #7a4fb0; }
     .jenjang .isi { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .jenjang .label { font-size: 12px; font-weight: bold; letter-spacing: 1px; color: #1f6b3a; margin-bottom: 6px; }
     .jenjang h3 { margin: 0 0 4px; font-size: 18px; }
     .jenjang .usia { font-size: 13px; color: #778; margin-bottom: 10px; }
     .jenjang p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: #445; flex: 1; }
@@ -56,6 +59,7 @@
     .jenjang .tombol:hover { background: #1f6b3a; color: white; }
 
     footer { text-align: center; color: #667; font-size: 13px; padding: 60px 20px 30px; }
+    footer img { height: 56px; width: auto; display: block; margin: 0 auto 12px; }
 
     /* ===== Tampilan HP ===== */
     @media (max-width: 900px) {
@@ -67,6 +71,8 @@
       nav.buka { display: flex; }
       nav a { padding: 14px 20px; border-top: 1px solid #eee; }
       .btn-daftar { padding: 8px 12px; font-size: 13px; }
+      .logo { font-size: 15px; }
+      .logo img { height: 36px; }
       .hero h1 { font-size: 27px; }
       .hero .btn-garis { margin: 12px 0 0; }
       .angka { grid-template-columns: repeat(2, 1fr); }
@@ -80,7 +86,10 @@
 
   <header>
     <div class="bar">
-      <a class="logo" href="index.html">SIT Jabal Rahmah Batam</a>
+      <a class="logo" href="index.html">
+        <img src="logo-yayasan.png" alt="Logo Yayasan" onerror="this.style.display='none'">
+        <span>SIT Jabal Rahmah Batam</span>
+      </a>
       <nav id="menu">
         <a href="index.html">Beranda</a>
         <a href="#profil">Profil</a>
@@ -115,8 +124,9 @@
     <div class="kartu-jenjang">
 
       <div class="jenjang">
-        <div class="atas tk">TKIT</div>
+        <div class="atas tk"><img src="logo-tkit.png" alt="Logo TKIT" onerror="this.style.display='none'"></div>
         <div class="isi">
+          <div class="label">TKIT</div>
           <h3>Taman Kanak-kanak Islam Terpadu</h3>
           <div class="usia">Usia dini</div>
           <p>Tahap awal belajar sambil bermain, mengenalkan nilai Islam dan kebiasaan baik sejak dini.</p>
@@ -125,8 +135,9 @@
       </div>
 
       <div class="jenjang">
-        <div class="atas sd">SDIT</div>
+        <div class="atas sd"><img src="logo-sdit.png" alt="Logo SDIT" onerror="this.style.display='none'"></div>
         <div class="isi">
+          <div class="label">SDIT</div>
           <h3>Sekolah Dasar Islam Terpadu</h3>
           <div class="usia">Kelas 1 sampai 6</div>
           <p>Membangun fondasi akademik, ibadah, dan akhlak yang kuat di masa sekolah dasar.</p>
@@ -135,8 +146,9 @@
       </div>
 
       <div class="jenjang">
-        <div class="atas smp">SMPIT</div>
+        <div class="atas smp"><img src="logo-smpit.png" alt="Logo SMPIT" onerror="this.style.display='none'"></div>
         <div class="isi">
+          <div class="label">SMPIT</div>
           <h3>Sekolah Menengah Pertama Islam Terpadu</h3>
           <div class="usia">Kelas 7 sampai 9</div>
           <p>Mengembangkan kemampuan berpikir, kemandirian, dan karakter di masa remaja awal.</p>
@@ -145,8 +157,9 @@
       </div>
 
       <div class="jenjang">
-        <div class="atas sma">SMAS IT</div>
+        <div class="atas sma"><img src="logo-smasit.png" alt="Logo SMAS IT" onerror="this.style.display='none'"></div>
         <div class="isi">
+          <div class="label">SMAS IT</div>
           <h3>Sekolah Menengah Atas Islam Terpadu</h3>
           <div class="usia">Kelas 10 sampai 12</div>
           <p>Menyiapkan peserta didik menuju perguruan tinggi dan kehidupan, dengan bekal ilmu dan akhlak.</p>
@@ -157,7 +170,11 @@
     </div>
   </section>
 
-  <footer>Bagian lain (keunggulan, berita, kontak) akan menyusul di bawah ini.</footer>
+  <footer>
+    <img src="logo-yayasan.png" alt="Logo Yayasan" onerror="this.style.display='none'">
+    SIT Jabal Rahmah Batam<br>
+    Bagian lain (keunggulan, berita, kontak) akan menyusul.
+  </footer>
 
   <script>
     // Membuka dan menutup menu di HP
