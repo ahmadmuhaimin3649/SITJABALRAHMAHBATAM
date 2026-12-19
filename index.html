@@ -91,6 +91,15 @@
     .btn-wa:hover { background: #1ebe5b; }
     .catatan { font-size: 13px; color: #667; margin-top: 12px; line-height: 1.5; }
 
+    /* ===== Kegiatan (Instagram) ===== */
+    .grid-ig { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+    .grid-ig > div { display: flex; justify-content: center; min-width: 0; }
+    .aksi-ig { text-align: center; margin-top: 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-lagi { border: 2px solid #1f6b3a; background: white; color: #1f6b3a; padding: 12px 24px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
+    .btn-lagi:hover { background: #1f6b3a; color: white; }
+    .btn-ig { display: inline-block; background: #1f6b3a; color: white; padding: 14px 24px; border-radius: 8px; font-weight: bold; font-size: 15px; }
+    .btn-ig:hover { background: #17542d; }
+
     /* ===== Kontak ===== */
     .kartu-kontak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .kontak { background: white; border-radius: 12px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
@@ -114,13 +123,14 @@
       .kartu-jenjang { grid-template-columns: repeat(2, 1fr); }
       .kartu-kontak { grid-template-columns: repeat(2, 1fr); }
       .alur { grid-template-columns: repeat(2, 1fr); }
-      nav { gap: 14px; }
+      nav { gap: 12px; }
+      nav a { font-size: 14px; }
     }
     @media (max-width: 760px) {
       .hamburger { display: block; }
       nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; gap: 0; box-shadow: 0 6px 10px rgba(0,0,0,.08); }
       nav.buka { display: flex; }
-      nav a { padding: 14px 20px; border-top: 1px solid #eee; }
+      nav a { padding: 14px 20px; border-top: 1px solid #eee; font-size: 15px; }
       .btn-daftar { padding: 8px 12px; font-size: 13px; }
       .logo { font-size: 15px; }
       .logo img { height: 36px; }
@@ -135,6 +145,7 @@
       .kartu-jenjang { grid-template-columns: 1fr; }
       .kartu-kontak { grid-template-columns: 1fr; }
       .alur { grid-template-columns: 1fr; }
+      .grid-ig { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -152,6 +163,7 @@
         <a href="#jenjang">Jenjang</a>
         <a href="#program">Program</a>
         <a href="#info-spmb">Info SPMB</a>
+        <a href="#kegiatan">Kegiatan</a>
         <a href="#kontak">Kontak</a>
       </nav>
       <a class="btn-daftar" href="spmb.html">Daftar SPMB</a>
@@ -274,6 +286,19 @@
 
     <div class="tab-profil" id="tabSpmb"></div>
     <div class="isi-profil lebar" id="isiSpmb"></div>
+  </section>
+
+  <!-- ===== Kegiatan terbaru (Instagram) ===== -->
+  <section class="bagian" id="kegiatan">
+    <h2>Kegiatan Terbaru</h2>
+    <p class="ket">Momen dan kegiatan terbaru dari Instagram @sit.jabalrahmah.</p>
+
+    <div class="grid-ig" id="gridIg"></div>
+
+    <div class="aksi-ig">
+      <button class="btn-lagi" id="btnLagi">Tampilkan lebih banyak</button>
+      <a class="btn-ig" href="https://www.instagram.com/sit.jabalrahmah" target="_blank" rel="noopener">Lihat Instagram Kami</a>
+    </div>
   </section>
 
   <!-- ===== Kontak ===== -->
@@ -485,7 +510,7 @@
         wa: "6281329494021",
         waTampil: "0813-2949-4021",
         biaya: { bps: "Rp 4.390.000", spp: "Rp 400.000", total: "Rp 4.790.000" },
-        promo: PROMO_INTERNAL.concat(["Potongan BPS 10% khusus 10 pendaftar pertama di Sekolah Islam Terpadu Jabal Rahmah."], PROMO_UMUM.filter(function (x, n) { return n !== 2; })),
+        promo: null,
         program: [
           "Pendidikan berbasis Al-Qur'an dan As-sunnah",
           "Beraqidah Ahlussunnah Wal Jama'ah",
@@ -614,6 +639,49 @@
     }
     pasangTab(tabSpmb, NAMA_JENJANG, tampilkanSpmb);
     tampilkanSpmb(0);
+
+    // ===== Kegiatan terbaru: postingan Instagram (tambah atau hapus alamat di sini) =====
+    var POST_IG = [
+      "https://www.instagram.com/reel/DhFEpnXT0Gh/",
+      "https://www.instagram.com/reel/DhFE3CdT4AG/",
+      "https://www.instagram.com/reel/DhCZ4MRzOcX/",
+      "https://www.instagram.com/reel/DhABc7szEtP/",
+      "https://www.instagram.com/p/DhFFh62kx85/",
+      "https://www.instagram.com/reel/Dgt6Al2hKDn/",
+      "https://www.instagram.com/reel/DfjbScKzFKM/"
+    ];
+    var gayaIg = "background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px;max-width:540px;min-width:300px;padding:0;width:calc(100% - 2px);";
+    var gridIg = document.getElementById("gridIg");
+    var btnLagi = document.getElementById("btnLagi");
+    var tampilIg = 0;
+
+    function tambahIg(jumlah) {
+      var akhir = Math.min(tampilIg + jumlah, POST_IG.length);
+      for (var i = tampilIg; i < akhir; i++) {
+        var kotak = document.createElement("div");
+        var bq = document.createElement("blockquote");
+        bq.className = "instagram-media";
+        bq.setAttribute("data-instgrm-captioned", "");
+        bq.setAttribute("data-instgrm-permalink", POST_IG[i] + "?utm_source=ig_embed&utm_campaign=loading");
+        bq.setAttribute("data-instgrm-version", "14");
+        bq.style.cssText = gayaIg;
+        var a = document.createElement("a");
+        a.href = POST_IG[i];
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.style.cssText = "display:block;padding:16px;text-align:center;color:#3897f0;font-size:14px;";
+        a.textContent = "Lihat postingan ini di Instagram";
+        bq.appendChild(a);
+        kotak.appendChild(bq);
+        gridIg.appendChild(kotak);
+      }
+      tampilIg = akhir;
+      if (window.instgrm && window.instgrm.Embeds) { window.instgrm.Embeds.process(); }
+      if (tampilIg >= POST_IG.length) { btnLagi.style.display = "none"; }
+    }
+    tambahIg(3);
+    btnLagi.addEventListener("click", function () { tambahIg(4); });
   </script>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
