@@ -68,12 +68,28 @@
     .isi-profil ol { margin: 0; padding-left: 22px; }
     .isi-profil li { line-height: 1.65; margin-bottom: 12px; font-size: 15px; color: #334; }
 
-    footer { text-align: center; color: #667; font-size: 13px; padding: 60px 20px 30px; }
+    /* ===== Kontak ===== */
+    .kartu-kontak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .kontak { background: white; border-radius: 12px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .kontak .ikon { font-size: 26px; margin-bottom: 8px; }
+    .kontak h3 { margin: 0 0 8px; font-size: 16px; color: #1f6b3a; }
+    .kontak p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #445; }
+    .kontak a.link { color: #1f6b3a; font-weight: bold; font-size: 14px; word-break: break-all; }
+    .kontak a.link:hover { text-decoration: underline; }
+    .kontak .tombol { display: inline-block; background: #1f6b3a; color: white; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+    .kontak .tombol:hover { background: #17542d; }
+
+    /* Tombol WhatsApp melayang */
+    .wa-melayang { position: fixed; right: 18px; bottom: 18px; z-index: 20; background: #25d366; color: white; font-weight: bold; font-size: 14px; padding: 12px 18px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+    .wa-melayang:hover { background: #1ebe5b; }
+
+    footer { text-align: center; color: #667; font-size: 13px; padding: 60px 20px 90px; line-height: 1.7; }
     footer img { height: 56px; width: auto; display: block; margin: 0 auto 12px; }
 
     /* ===== Tampilan HP ===== */
     @media (max-width: 900px) {
       .kartu-jenjang { grid-template-columns: repeat(2, 1fr); }
+      .kartu-kontak { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 760px) {
       .hamburger { display: block; }
@@ -91,6 +107,7 @@
     }
     @media (max-width: 520px) {
       .kartu-jenjang { grid-template-columns: 1fr; }
+      .kartu-kontak { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -191,11 +208,57 @@
     <div class="isi-profil" id="isiProfil"></div>
   </section>
 
+  <!-- ===== Kontak ===== -->
+  <section class="bagian" id="kontak">
+    <h2>Hubungi Kami</h2>
+    <p class="ket">Silakan hubungi kami untuk informasi sekolah dan pendaftaran.</p>
+
+    <div class="kartu-kontak">
+
+      <div class="kontak">
+        <div class="ikon">&#128205;</div>
+        <h3>Alamat</h3>
+        <p>Kav. Bengkong Nusantara IV B, Blk. E No. 1-26<br>Kel. Sadai, Kec. Bengkong<br>Kota Batam, Kepulauan Riau 29444</p>
+        <a class="tombol" href="https://maps.app.goo.gl/ina5mAdqHWqvfmvy9" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+
+      <div class="kontak">
+        <div class="ikon">&#128222;</div>
+        <h3>WhatsApp</h3>
+        <p>Informasi sekolah dan pendaftaran:</p>
+        <a class="link" href="https://wa.me/6281329494021" target="_blank" rel="noopener">0813-2949-4021</a>
+      </div>
+
+      <div class="kontak">
+        <div class="ikon">&#9993;</div>
+        <h3>Email</h3>
+        <p>Untuk surat-menyurat dan pertanyaan:</p>
+        <a class="link" href="mailto:sekolahsunnah01@gmail.com">sekolahsunnah01@gmail.com</a>
+      </div>
+
+      <div class="kontak">
+        <div class="ikon">&#128337;</div>
+        <h3>Jam Layanan</h3>
+        <p>Senin sampai Sabtu: 07.00 - 16.00<br>Minggu: tutup</p>
+      </div>
+
+      <div class="kontak">
+        <div class="ikon">&#128247;</div>
+        <h3>Instagram</h3>
+        <p>Ikuti kegiatan sekolah kami:</p>
+        <a class="link" href="https://www.instagram.com/sit.jabalrahmah" target="_blank" rel="noopener">@sit.jabalrahmah</a>
+      </div>
+
+    </div>
+  </section>
+
   <footer>
     <img src="logo-yayasan.png" alt="Logo Yayasan" onerror="this.style.display='none'">
     SIT Jabal Rahmah Batam<br>
-    Bagian lain (program, berita, kontak) akan menyusul.
+    Kav. Bengkong Nusantara IV B, Kel. Sadai, Kec. Bengkong, Kota Batam
   </footer>
+
+  <a class="wa-melayang" href="https://wa.me/6281329494021" target="_blank" rel="noopener">&#128172; Chat WhatsApp</a>
 
   <script>
     // Membuka dan menutup menu di HP
