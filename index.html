@@ -16,7 +16,7 @@
     .bar { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 20px; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #1f6b3a; margin-right: auto; }
     .logo img { height: 42px; width: auto; display: block; }
-    nav { display: flex; gap: 22px; }
+    nav { display: flex; gap: 20px; }
     nav a { color: #334; font-size: 15px; }
     nav a:hover { color: #1f6b3a; }
     .btn-daftar { background: #1f6b3a; color: white; padding: 10px 18px; border-radius: 6px; font-weight: bold; font-size: 14px; }
@@ -58,15 +58,38 @@
     .jenjang .tombol { display: block; text-align: center; border: 2px solid #1f6b3a; color: #1f6b3a; padding: 9px; border-radius: 6px; font-weight: bold; font-size: 14px; }
     .jenjang .tombol:hover { background: #1f6b3a; color: white; }
 
-    /* ===== Profil: visi dan misi ===== */
+    /* ===== Tab (dipakai Profil, Program, SPMB) ===== */
     .tab-profil { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
     .tab-profil button { border: 2px solid #1f6b3a; background: white; color: #1f6b3a; padding: 10px 22px; border-radius: 30px; font-weight: bold; font-size: 15px; cursor: pointer; }
     .tab-profil button.aktif { background: #1f6b3a; color: white; }
     .isi-profil { max-width: 820px; margin: 0 auto; background: white; border-radius: 12px; padding: 28px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .isi-profil.lebar { max-width: 960px; }
     .isi-profil h3 { margin: 0 0 8px; color: #1f6b3a; font-size: 20px; }
+    .isi-profil h4 { margin: 0 0 8px; color: #1f6b3a; font-size: 16px; }
     .isi-profil .visi { background: #eef5f0; border-left: 5px solid #1f6b3a; padding: 16px 18px; border-radius: 6px; line-height: 1.65; margin-bottom: 24px; font-size: 16px; }
     .isi-profil ol { margin: 0; padding-left: 22px; }
     .isi-profil li { line-height: 1.65; margin-bottom: 12px; font-size: 15px; color: #334; }
+    .isi-profil ul { margin: 0; padding-left: 20px; }
+    .isi-profil ul li { margin-bottom: 8px; }
+
+    .dua-kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+    .kotak { background: #f7faf8; border-radius: 10px; padding: 18px; }
+
+    /* ===== Alur pendaftaran ===== */
+    .alur { max-width: 960px; margin: 0 auto 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .langkah { background: white; border-radius: 12px; padding: 20px 16px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .langkah .no { width: 38px; height: 38px; line-height: 38px; border-radius: 50%; background: #1f6b3a; color: white; font-weight: bold; margin: 0 auto 10px; }
+    .langkah h4 { margin: 0 0 6px; font-size: 15px; color: #1f6b3a; }
+    .langkah p { margin: 0; font-size: 13px; line-height: 1.55; color: #556; }
+
+    /* ===== Tabel biaya dan promo ===== */
+    table.biaya { width: 100%; border-collapse: collapse; font-size: 15px; }
+    table.biaya td { padding: 10px 12px; border-bottom: 1px solid #e3ebe5; }
+    table.biaya td:last-child { text-align: right; font-weight: bold; white-space: nowrap; }
+    table.biaya tr.total td { background: #1f6b3a; color: white; border-bottom: none; }
+    .btn-wa { display: inline-block; margin-top: 18px; background: #25d366; color: white; padding: 12px 22px; border-radius: 8px; font-weight: bold; font-size: 15px; }
+    .btn-wa:hover { background: #1ebe5b; }
+    .catatan { font-size: 13px; color: #667; margin-top: 12px; line-height: 1.5; }
 
     /* ===== Kontak ===== */
     .kartu-kontak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -90,6 +113,8 @@
     @media (max-width: 900px) {
       .kartu-jenjang { grid-template-columns: repeat(2, 1fr); }
       .kartu-kontak { grid-template-columns: repeat(2, 1fr); }
+      .alur { grid-template-columns: repeat(2, 1fr); }
+      nav { gap: 14px; }
     }
     @media (max-width: 760px) {
       .hamburger { display: block; }
@@ -104,10 +129,12 @@
       .angka { grid-template-columns: repeat(2, 1fr); }
       .isi-profil { padding: 20px; }
       .tab-profil button { padding: 8px 16px; font-size: 14px; }
+      .dua-kolom { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .kartu-jenjang { grid-template-columns: 1fr; }
       .kartu-kontak { grid-template-columns: 1fr; }
+      .alur { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -124,6 +151,7 @@
         <a href="#profil">Profil</a>
         <a href="#jenjang">Jenjang</a>
         <a href="#program">Program</a>
+        <a href="#info-spmb">Info SPMB</a>
         <a href="#kontak">Kontak</a>
       </nav>
       <a class="btn-daftar" href="spmb.html">Daftar SPMB</a>
@@ -208,6 +236,47 @@
     <div class="isi-profil" id="isiProfil"></div>
   </section>
 
+  <!-- ===== Program: unggulan, fasilitas, ekstrakurikuler ===== -->
+  <section class="bagian" id="program">
+    <h2>Program dan Fasilitas</h2>
+    <p class="ket">Program unggulan, tenaga kependidikan, fasilitas, dan kegiatan di setiap jenjang.</p>
+
+    <div class="tab-profil" id="tabProgram"></div>
+    <div class="isi-profil lebar" id="isiProgram"></div>
+  </section>
+
+  <!-- ===== Informasi SPMB ===== -->
+  <section class="bagian" id="info-spmb">
+    <h2>Informasi SPMB 2027/2028</h2>
+    <p class="ket">Alur pendaftaran, biaya, dan persyaratan untuk setiap jenjang.</p>
+
+    <div class="alur">
+      <div class="langkah">
+        <div class="no">1</div>
+        <h4>Isi Form Pendaftaran</h4>
+        <p>Isi data calon murid pada form pendaftaran online di web ini.</p>
+      </div>
+      <div class="langkah">
+        <div class="no">2</div>
+        <h4>Siapkan Berkas</h4>
+        <p>Fotokopi akta kelahiran dan KK, fotokopi raport, dan pas foto 3x4 sebanyak 4 lembar.</p>
+      </div>
+      <div class="langkah">
+        <div class="no">3</div>
+        <h4>Antar Berkas</h4>
+        <p>Antarkan berkas langsung ke ruang SPMB di sekolah.</p>
+      </div>
+      <div class="langkah">
+        <div class="no">4</div>
+        <h4>Informasi via WhatsApp</h4>
+        <p>Informasi selanjutnya dan pengumuman disampaikan melalui WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="tab-profil" id="tabSpmb"></div>
+    <div class="isi-profil lebar" id="isiSpmb"></div>
+  </section>
+
   <!-- ===== Kontak ===== -->
   <section class="bagian" id="kontak">
     <h2>Hubungi Kami</h2>
@@ -261,15 +330,32 @@
   <a class="wa-melayang" href="https://wa.me/6281329494021" target="_blank" rel="noopener">&#128172; Chat WhatsApp</a>
 
   <script>
-    // Membuka dan menutup menu di HP
+    // ===== Menu HP =====
     var menu = document.getElementById("menu");
     document.getElementById("tombolMenu").addEventListener("click", function () {
       menu.classList.toggle("buka");
     });
-    // Menu menutup sendiri setelah salah satu pilihan diklik
     menu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { menu.classList.remove("buka"); });
     });
+
+    // ===== Alat bantu tab =====
+    function daftarLi(arr) {
+      return "<ul>" + arr.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    }
+    function pasangTab(wadah, namaTab, tampilkan) {
+      namaTab.forEach(function (nama, i) {
+        var b = document.createElement("button");
+        b.textContent = nama;
+        b.addEventListener("click", function () { tampilkan(i); });
+        wadah.appendChild(b);
+      });
+    }
+    function aktifkan(wadah, i) {
+      wadah.querySelectorAll("button").forEach(function (b, n) {
+        b.classList.toggle("aktif", n === i);
+      });
+    }
 
     // ===== Data visi dan misi (edit teks di sini kalau ada perubahan) =====
     var PROFIL = [
@@ -329,25 +415,206 @@
       var p = PROFIL[i];
       var html = "<h3>" + p.judul + "</h3>";
       if (p.visi) {
-        html += '<h3 style="font-size:16px;margin-top:14px">Visi</h3><div class="visi">' + p.visi + "</div>";
+        html += '<h4 style="margin-top:14px">Visi</h4><div class="visi">' + p.visi + "</div>";
       }
       if (p.misi && p.misi.length) {
-        html += '<h3 style="font-size:16px">Misi</h3><ol>' +
+        html += "<h4>Misi</h4><ol>" +
           p.misi.map(function (m) { return "<li>" + m + "</li>"; }).join("") + "</ol>";
       }
       isiProfil.innerHTML = html;
-      tabProfil.querySelectorAll("button").forEach(function (b, n) {
-        b.classList.toggle("aktif", n === i);
-      });
+      aktifkan(tabProfil, i);
     }
-
-    PROFIL.forEach(function (p, i) {
-      var b = document.createElement("button");
-      b.textContent = p.nama;
-      b.addEventListener("click", function () { tampilkanProfil(i); });
-      tabProfil.appendChild(b);
-    });
+    pasangTab(tabProfil, PROFIL.map(function (p) { return p.nama; }), tampilkanProfil);
     tampilkanProfil(0);
+
+    // ===== Data program, biaya, promo (edit teks di sini kalau ada perubahan) =====
+    var FASILITAS = [
+      "Ruang kelas full AC",
+      "Laboratorium IPA",
+      "Perpustakaan",
+      "Masjid luas",
+      "Laboratorium komputer",
+      "Lapangan sekolah"
+    ];
+
+    var SYARAT = [
+      "Mengisi form pendaftaran",
+      "Fotokopi akta kelahiran dan KK",
+      "Fotokopi raport",
+      "Pas foto 3x4 (4 lembar)"
+    ];
+
+    var PROMO_UMUM = [
+      "Apresiasi prestasi tahfidz: potongan BPS Rp 200.000 bagi murid yang mencapai target hafalan 3 juz.",
+      "Potongan pendaftaran 50% khusus 10 pendaftar pertama di Sekolah Islam Terpadu Jabal Rahmah.",
+      "Potongan BPS 10% khusus 10 pendaftar pertama di Sekolah Islam Terpadu Jabal Rahmah.",
+      "Potongan saudara kandung 10% bagi kakak-adik yang mendaftar bersama atau jika salah satunya sudah bersekolah di SIT Jabal Rahmah."
+    ];
+    var PROMO_INTERNAL = [
+      "Pendaftaran GRATIS khusus murid lanjutan jenjang internal Sekolah Islam Terpadu Jabal Rahmah.",
+      "Potongan BPS 20% khusus murid lanjutan jenjang internal Sekolah Islam Terpadu Jabal Rahmah."
+    ];
+
+    var JENJANG = [
+      {
+        nama: "TKIT",
+        judul: "Taman Kanak-kanak Islam Terpadu",
+        wa: "62895414581609",
+        waTampil: "0895-4145-8160-9",
+        biaya: { bps: "Rp 3.600.000", spp: "Rp 350.000", total: "Rp 3.950.000" },
+        promo: PROMO_UMUM,
+        program: [
+          "Pendidikan berbasis Al-Qur'an dan As-sunnah",
+          "Beraqidah Ahlussunnah Wal Jama'ah",
+          "Menghafal minimal 50 Hadits Pendek Pilihan",
+          "Kurikulum terintegrasi (Mata Pelajaran Dinas, Diniyyah, Bahasa, IT)",
+          "Syahadah atau sertifikasi Al-Qur'an bagi peserta yang lulus seleksi",
+          "Pembiasaan ibadah pagi sesuai Sunnah",
+          "Program 3 Bahasa (Bahasa Indonesia, Bahasa Arab, Bahasa Inggris)",
+          "Muhadharah (Literasi, Pidato 3 Bahasa, Adzan, Tahfidz)"
+        ],
+        tenaga: [
+          "Lulusan PGPAUD (Pendidikan Guru PAUD)",
+          "Memiliki kompetensi dalam mendidik anak usia dini"
+        ],
+        ekskulJudul: "Kegiatan Kelas",
+        ekskul: ["Manasik Haji", "Fun Cooking", "Market Day", "Swimming Pool", "Rihlah Edukasi"]
+      },
+      {
+        nama: "SDIT",
+        judul: "Sekolah Dasar Islam Terpadu",
+        wa: "6281329494021",
+        waTampil: "0813-2949-4021",
+        biaya: { bps: "Rp 4.390.000", spp: "Rp 400.000", total: "Rp 4.790.000" },
+        promo: PROMO_INTERNAL.concat(["Potongan BPS 10% khusus 10 pendaftar pertama di Sekolah Islam Terpadu Jabal Rahmah."], PROMO_UMUM.filter(function (x, n) { return n !== 2; })),
+        program: [
+          "Pendidikan berbasis Al-Qur'an dan As-sunnah",
+          "Beraqidah Ahlussunnah Wal Jama'ah",
+          "Menghafal Al-Qur'an minimal 2 Juz secara Mutqin selama 6 tahun",
+          "Menghafal minimal 50 Hadits Pendek Pilihan",
+          "Kurikulum terintegrasi (Mata Pelajaran Dinas, Diniyyah, Bahasa, IT)",
+          "Syahadah atau sertifikasi Al-Qur'an bagi peserta yang lulus seleksi",
+          "Pembiasaan ibadah pagi sesuai Sunnah",
+          "Program 3 Bahasa (Bahasa Indonesia, Bahasa Arab, Bahasa Inggris)",
+          "Muhadharah (Literasi, Pidato 3 Bahasa, Adzan, Tahfidz)"
+        ],
+        tenaga: [
+          "Asatidzah yang berpengalaman di bidangnya",
+          "Lulusan LIPIA dan guru tahfidz bersanad"
+        ],
+        ekskulJudul: "Ekstrakurikuler",
+        ekskul: ["Arabic Club", "English Club", "Futsal", "Junior Chef Club", "Digital Creativity Club", "Pramuka"]
+      },
+      {
+        nama: "SMPIT",
+        judul: "Sekolah Menengah Pertama Islam Terpadu",
+        wa: "6281275795899",
+        waTampil: "0812-7579-5899",
+        biaya: { bps: "Rp 5.640.000", spp: "Rp 500.000", total: "Rp 6.140.000" },
+        promo: null,
+        program: [
+          "Pendidikan berbasis Al-Qur'an dan As-sunnah",
+          "Beraqidah Ahlussunnah Wal Jama'ah",
+          "Menghafal Al-Qur'an minimal 3 Juz secara Mutqin selama 3 tahun",
+          "Menghafal Hadits Arba'in An Nawawi, dan berkesempatan mendapatkan sanad hadits",
+          "Kurikulum terintegrasi (Mata Pelajaran Dinas, Diniyyah, Bahasa, IT)",
+          "Syahadah atau sertifikasi Al-Qur'an bagi peserta yang lulus seleksi",
+          "Pembiasaan ibadah pagi sesuai Sunnah",
+          "Muhadharah (Literasi, Pidato 3 Bahasa, Adzan, Tahfidz)"
+        ],
+        tenaga: [
+          "Lulusan S1 dan S2 dalam dan luar negeri",
+          "Pengajar yang berpengalaman di bidangnya",
+          "Guru tahfidz bersanad"
+        ],
+        ekskulJudul: "Ekstrakurikuler",
+        ekskul: ["Spirit Arabic Club", "Spirit English Club", "Badminton", "Cooking Club", "Digital Creativity Club", "Pramuka"]
+      },
+      {
+        nama: "SMAS IT",
+        judul: "Sekolah Menengah Atas Islam Terpadu",
+        wa: "6281275795899",
+        waTampil: "0812-7579-5899",
+        biaya: { bps: "Rp 6.400.000", spp: "Rp 550.000", total: "Rp 6.950.000" },
+        promo: null,
+        program: [
+          "Pendidikan berbasis Al-Qur'an dan As-sunnah",
+          "Beraqidah Ahlussunnah Wal Jama'ah",
+          "Menghafal Al-Qur'an minimal 3 Juz secara Mutqin selama 3 tahun",
+          "Menghafal Hadits Arba'in An Nawawi, dan berkesempatan mendapatkan sanad hadits",
+          "Kurikulum terintegrasi (Mata Pelajaran Dinas, Diniyyah, Bahasa, IT)",
+          "Syahadah atau sertifikasi Al-Qur'an bagi peserta yang lulus seleksi",
+          "Pembiasaan ibadah pagi sesuai Sunnah",
+          "Muhadharah (Literasi, Pidato 3 Bahasa, Adzan, Tahfidz)"
+        ],
+        tenaga: [
+          "Lulusan S1 dan S2 dalam dan luar negeri",
+          "Pengajar yang berpengalaman di bidangnya",
+          "Guru tahfidz bersanad"
+        ],
+        ekskulJudul: "Ekstrakurikuler",
+        ekskul: ["Spirit Arabic Club", "Spirit English Club", "Badminton", "Cooking Club", "Digital Creativity Club", "Pramuka"]
+      }
+    ];
+
+    // Promo SDIT, SMPIT, dan SMAS IT sama (promo murid internal + promo umum)
+    var PROMO_JENJANG_ATAS = PROMO_INTERNAL.concat(PROMO_UMUM);
+    JENJANG[1].promo = PROMO_JENJANG_ATAS;
+    JENJANG[2].promo = PROMO_JENJANG_ATAS;
+    JENJANG[3].promo = PROMO_JENJANG_ATAS;
+
+    var NAMA_JENJANG = JENJANG.map(function (j) { return j.nama; });
+
+    // ===== Tampilan bagian Program =====
+    var tabProgram = document.getElementById("tabProgram");
+    var isiProgram = document.getElementById("isiProgram");
+
+    function tampilkanProgram(i) {
+      var j = JENJANG[i];
+      isiProgram.innerHTML =
+        "<h3>" + j.judul + "</h3>" +
+        '<div class="dua-kolom">' +
+          '<div class="kotak"><h4>Program Unggulan</h4>' + daftarLi(j.program) + "</div>" +
+          "<div>" +
+            '<div class="kotak"><h4>Tenaga Kependidikan</h4>' + daftarLi(j.tenaga) + "</div>" +
+            '<div class="kotak" style="margin-top:18px"><h4>Fasilitas Sekolah</h4>' + daftarLi(FASILITAS) + "</div>" +
+            '<div class="kotak" style="margin-top:18px"><h4>' + j.ekskulJudul + "</h4>" + daftarLi(j.ekskul) + "</div>" +
+          "</div>" +
+        "</div>";
+      aktifkan(tabProgram, i);
+    }
+    pasangTab(tabProgram, NAMA_JENJANG, tampilkanProgram);
+    tampilkanProgram(0);
+
+    // ===== Tampilan bagian Informasi SPMB =====
+    var tabSpmb = document.getElementById("tabSpmb");
+    var isiSpmb = document.getElementById("isiSpmb");
+
+    function tampilkanSpmb(i) {
+      var j = JENJANG[i];
+      var pesan = encodeURIComponent("Assalamualaikum, saya ingin menanyakan pendaftaran SPMB 2027/2028 jenjang " + j.nama + ".");
+      isiSpmb.innerHTML =
+        "<h3>" + j.judul + "</h3>" +
+        '<div class="dua-kolom">' +
+          "<div>" +
+            '<div class="kotak"><h4>Biaya Masuk</h4>' +
+              '<table class="biaya">' +
+                "<tr><td>Biaya Pengembangan Sekolah (BPS)</td><td>" + j.biaya.bps + "</td></tr>" +
+                "<tr><td>Sumbangan Pembinaan Pendidikan (SPP)</td><td>" + j.biaya.spp + "</td></tr>" +
+                '<tr class="total"><td>Total biaya masuk</td><td>' + j.biaya.total + "</td></tr>" +
+              "</table>" +
+            "</div>" +
+            '<div class="kotak" style="margin-top:18px"><h4>Syarat Pendaftaran</h4>' + daftarLi(SYARAT) + "</div>" +
+          "</div>" +
+          '<div class="kotak"><h4>Promo SPMB 2027/2028</h4>' + daftarLi(j.promo) + "</div>" +
+        "</div>" +
+        '<a class="btn-wa" href="https://wa.me/' + j.wa + "?text=" + pesan + '" target="_blank" rel="noopener">' +
+          "&#128172; Hubungi Admin " + j.nama + " (" + j.waTampil + ")</a>" +
+        '<p class="catatan">Untuk informasi terbaru mengenai biaya dan promo, silakan hubungi admin jenjang yang dipilih.</p>';
+      aktifkan(tabSpmb, i);
+    }
+    pasangTab(tabSpmb, NAMA_JENJANG, tampilkanSpmb);
+    tampilkanSpmb(0);
   </script>
 </body>
 </html>
