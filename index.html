@@ -46,7 +46,7 @@
     .jenjang { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.08); display: flex; flex-direction: column; }
     .jenjang .atas { height: 140px; display: flex; align-items: center; justify-content: center; background: #f7faf8; border-bottom: 5px solid #ccc; padding: 14px; }
     .jenjang .atas img { max-height: 100%; max-width: 70%; object-fit: contain; }
-    .tk .atas, .atas.tk { border-bottom-color: #e08a1e; }
+    .atas.tk { border-bottom-color: #e08a1e; }
     .atas.sd { border-bottom-color: #2f8f55; }
     .atas.smp { border-bottom-color: #2b7bb9; }
     .atas.sma { border-bottom-color: #7a4fb0; }
@@ -57,6 +57,16 @@
     .jenjang p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: #445; flex: 1; }
     .jenjang .tombol { display: block; text-align: center; border: 2px solid #1f6b3a; color: #1f6b3a; padding: 9px; border-radius: 6px; font-weight: bold; font-size: 14px; }
     .jenjang .tombol:hover { background: #1f6b3a; color: white; }
+
+    /* ===== Profil: visi dan misi ===== */
+    .tab-profil { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tab-profil button { border: 2px solid #1f6b3a; background: white; color: #1f6b3a; padding: 10px 22px; border-radius: 30px; font-weight: bold; font-size: 15px; cursor: pointer; }
+    .tab-profil button.aktif { background: #1f6b3a; color: white; }
+    .isi-profil { max-width: 820px; margin: 0 auto; background: white; border-radius: 12px; padding: 28px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .isi-profil h3 { margin: 0 0 8px; color: #1f6b3a; font-size: 20px; }
+    .isi-profil .visi { background: #eef5f0; border-left: 5px solid #1f6b3a; padding: 16px 18px; border-radius: 6px; line-height: 1.65; margin-bottom: 24px; font-size: 16px; }
+    .isi-profil ol { margin: 0; padding-left: 22px; }
+    .isi-profil li { line-height: 1.65; margin-bottom: 12px; font-size: 15px; color: #334; }
 
     footer { text-align: center; color: #667; font-size: 13px; padding: 60px 20px 30px; }
     footer img { height: 56px; width: auto; display: block; margin: 0 auto 12px; }
@@ -76,6 +86,8 @@
       .hero h1 { font-size: 27px; }
       .hero .btn-garis { margin: 12px 0 0; }
       .angka { grid-template-columns: repeat(2, 1fr); }
+      .isi-profil { padding: 20px; }
+      .tab-profil button { padding: 8px 16px; font-size: 14px; }
     }
     @media (max-width: 520px) {
       .kartu-jenjang { grid-template-columns: 1fr; }
@@ -170,10 +182,19 @@
     </div>
   </section>
 
+  <!-- ===== Profil: visi dan misi tiap jenjang ===== -->
+  <section class="bagian" id="profil">
+    <h2>Visi dan Misi</h2>
+    <p class="ket">Setiap jenjang memiliki visi dan misi yang menjadi arah pendidikan kami.</p>
+
+    <div class="tab-profil" id="tabProfil"></div>
+    <div class="isi-profil" id="isiProfil"></div>
+  </section>
+
   <footer>
     <img src="logo-yayasan.png" alt="Logo Yayasan" onerror="this.style.display='none'">
     SIT Jabal Rahmah Batam<br>
-    Bagian lain (keunggulan, berita, kontak) akan menyusul.
+    Bagian lain (program, berita, kontak) akan menyusul.
   </footer>
 
   <script>
@@ -186,6 +207,84 @@
     menu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { menu.classList.remove("buka"); });
     });
+
+    // ===== Data visi dan misi (edit teks di sini kalau ada perubahan) =====
+    var PROFIL = [
+      {
+        nama: "TKIT",
+        judul: "Taman Kanak-kanak Islam Terpadu",
+        visi: "Mewujudkan generasi muslim mandiri, cerdas, kreatif, cinta Al-Qur'an, berakhlak lurus, mulia, dan berimas sesuai Al-Qur'an dan As-Sunnah",
+        misi: [
+          "Mengajarkan aqidah dengan pendekatan kisah nyata melalui siroh Nabi, para Sahabat dan kisah para Ulama.",
+          "Membiasakan anak dengan akhlak islami dan cinta Al-Qur'an melalui hafalan Al-Qur'an dan do'a sehari-hari yang shahih.",
+          "Menerapkan atau menggunakan metode pembelajaran yang efektif dan inovatif sesuai dengan perkembangan anak melalui “Belajar sambil bermain dan bermain sambil belajar” dengan suasana yang menyenangkan dan penuh kasih sayang.",
+          "Menumbuhkembangkan ilmu pengetahuan umum yang didasari iman dan takwa.",
+          "Menyiapkan tenaga pendidik yang mampu mengajar, mengasuh, dan mendidik anak dengan ilmu, iman dan ikhlas."
+        ]
+      },
+      {
+        nama: "SDIT",
+        judul: "Sekolah Dasar Islam Terpadu",
+        visi: "Terwujudnya peserta didik yang beriman dan bertaqwa, bernalar kritis, kreatif, mandiri, dan kolaboratif, berlandaskan manhaj salafush shalih.",
+        misi: [
+          "Menanamkan aqidah yang lurus dan ibadah yang benar sesuai pemahaman salafush shalih melalui kegiatan pembelajaran, pembiasaan, dan keteladanan dalam kehidupan sehari-hari.",
+          "Mendorong peserta didik untuk berpikir kritis dan ilmiah, serta mampu memilah informasi secara bijak sesuai tuntunan syariat.",
+          "Membina kreativitas peserta didik dalam batasan syariat untuk menumbuhkan inovasi dan solusi dalam kehidupan yang bermanfaat bagi umat.",
+          "Menanamkan nilai-nilai kemandirian dan tanggung jawab dalam belajar, beribadah, serta menjalankan tugas sebagai seorang Muslim.",
+          "Mengembangkan kemampuan kerja sama (ta'awun) dan kolaborasi dengan semangat ukhuwah Islamiyah, tolong-menolong dalam kebaikan dan ketakwaan."
+        ]
+      },
+      {
+        nama: "SMPIT",
+        judul: "Sekolah Menengah Pertama Islam Terpadu",
+        visi: "Mewujudkan Generasi Islami yang Unggul dalam Ilmu, Berakhlak Mulia, dan Berdaya Saing Global Berlandaskan Al-Qur’an dan Sunnah.",
+        misi: [
+          "Menanamkan karakter dan keterampilan sesuai Al-Qur’an dan Sunnah.",
+          "Menyelenggarakan pembelajaran integratif antara kurikulum nasional, keislaman, dan keterampilan abad 21.",
+          "Mendorong murid menggali bakat melalui ekstrakurikuler, proyek sains, dan kompetisi nasional/internasional.",
+          "Menciptakan atmosfer sekolah yang religius, inklusif, dan nyaman bagi perkembangan murid.",
+          "Menyiapkan lulusan yang kompetitif di era globalisasi."
+        ]
+      },
+      {
+        nama: "SMAS IT",
+        judul: "Sekolah Menengah Atas Islam Terpadu",
+        visi: "Menyiapkan generasi Rabbani yang cerdas, unggul dalam prestasi, menguasai ilmu pengetahuan dan teknologi, serta berwawasan lingkungan.",
+        misi: [
+          "Menanamkan karakter Rabbani dengan berlandaskan Al-Quran dan Sunnah.",
+          "Meningkatkan prestasi akademik dan non-akademik melalui pembelajaran yang kreatif, inovatif, dan menyenangkan.",
+          "Menyiapkan lulusan yang kompetitif, terampil, dan berwawasan global berbasis ilmu pengetahuan dan teknologi.",
+          "Menumbuhkan budaya rapi, tertib, peduli terhadap lingkungan."
+        ]
+      }
+    ];
+
+    var tabProfil = document.getElementById("tabProfil");
+    var isiProfil = document.getElementById("isiProfil");
+
+    function tampilkanProfil(i) {
+      var p = PROFIL[i];
+      var html = "<h3>" + p.judul + "</h3>";
+      if (p.visi) {
+        html += '<h3 style="font-size:16px;margin-top:14px">Visi</h3><div class="visi">' + p.visi + "</div>";
+      }
+      if (p.misi && p.misi.length) {
+        html += '<h3 style="font-size:16px">Misi</h3><ol>' +
+          p.misi.map(function (m) { return "<li>" + m + "</li>"; }).join("") + "</ol>";
+      }
+      isiProfil.innerHTML = html;
+      tabProfil.querySelectorAll("button").forEach(function (b, n) {
+        b.classList.toggle("aktif", n === i);
+      });
+    }
+
+    PROFIL.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.textContent = p.nama;
+      b.addEventListener("click", function () { tampilkanProfil(i); });
+      tabProfil.appendChild(b);
+    });
+    tampilkanProfil(0);
   </script>
 </body>
 </html>
